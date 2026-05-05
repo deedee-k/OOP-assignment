@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="16" style="-fx-background-color: #f5f7fb; -fx-padding: 20;"
+      xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.vis.controller.InsuranceController">
+
+    <!-- Charts row -->
+    <HBox spacing="16">
+        <VBox spacing="8" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: #ffffff; -fx-background-radius: 10; -fx-border-color: #e2e8f0; -fx-border-width: 1; -fx-border-radius: 10; -fx-padding: 14;">
+            <Label text="POLICIES BY PROVIDER" style="-fx-text-fill: #475569; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+            <BarChart fx:id="providerChart" prefHeight="190" legendVisible="false"
+                      style="-fx-background-color: transparent; -fx-padding: 0;">
+                <xAxis><CategoryAxis/></xAxis>
+                <yAxis><NumberAxis/></yAxis>
+            </BarChart>
+        </VBox>
+        <VBox spacing="8" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: #ffffff; -fx-background-radius: 10; -fx-border-color: #e2e8f0; -fx-border-width: 1; -fx-border-radius: 10; -fx-padding: 14;">
+            <Label text="PREMIUM DISTRIBUTION" style="-fx-text-fill: #475569; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+            <PieChart fx:id="premiumChart" prefHeight="190" legendVisible="true"
+                      style="-fx-background-color: transparent;"/>
+        </VBox>
+    </HBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Region prefWidth="3" prefHeight="22" style="-fx-background-color: #4f46e5; -fx-background-radius: 2;"/>
+        <Label text="Insurance Policies" style="-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold;"/>
+    </HBox>
+
+    <TableView fx:id="table" prefHeight="300"
+               style="-fx-background-color: #ffffff; -fx-border-color: #e2e8f0; -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-table-cell-border-color: #f1f5f9;">
+        <columns>
+            <TableColumn text="ID"       prefWidth="60"><cellValueFactory><PropertyValueFactory property="insuranceId"/></cellValueFactory></TableColumn>
+            <TableColumn text="Vehicle"  prefWidth="80"><cellValueFactory><PropertyValueFactory property="vehicleId"/></cellValueFactory></TableColumn>
+            <TableColumn text="Provider" prefWidth="160"><cellValueFactory><PropertyValueFactory property="provider"/></cellValueFactory></TableColumn>
+            <TableColumn text="Policy #" prefWidth="120"><cellValueFactory><PropertyValueFactory property="policyNumber"/></cellValueFactory></TableColumn>
+            <TableColumn text="Start"    prefWidth="110"><cellValueFactory><PropertyValueFactory property="startDate"/></cellValueFactory></TableColumn>
+            <TableColumn text="End"      prefWidth="110"><cellValueFactory><PropertyValueFactory property="endDate"/></cellValueFactory></TableColumn>
+            <TableColumn text="Premium"  prefWidth="100"><cellValueFactory><PropertyValueFactory property="premium"/></cellValueFactory></TableColumn>
+        </columns>
+    </TableView>
+
+    <VBox spacing="12" style="-fx-background-color: #ffffff; -fx-background-radius: 8; -fx-border-color: #e2e8f0; -fx-border-width: 1; -fx-border-radius: 8; -fx-padding: 16;">
+        <Label text="ADD POLICY" style="-fx-text-fill: #94a3b8; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <TextField  fx:id="vid"      promptText="Vehicle ID" prefWidth="100" style="-fx-background-color: #f5f7fb; -fx-text-fill: #0f172a; -fx-prompt-text-fill: #94a3b8; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 8 10;"/>
+            <TextField  fx:id="provider" promptText="Provider"   prefWidth="150" style="-fx-background-color: #f5f7fb; -fx-text-fill: #0f172a; -fx-prompt-text-fill: #94a3b8; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 8 10;"/>
+            <TextField  fx:id="policy"   promptText="Policy #"   prefWidth="120" style="-fx-background-color: #f5f7fb; -fx-text-fill: #0f172a; -fx-prompt-text-fill: #94a3b8; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 8 10;"/>
+            <DatePicker fx:id="startDt" prefWidth="140" style="-fx-background-color: #f5f7fb; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-border-radius: 6;"/>
+            <DatePicker fx:id="endDt"   prefWidth="140" style="-fx-background-color: #f5f7fb; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-border-radius: 6;"/>
+            <TextField  fx:id="premium" promptText="Premium"     prefWidth="90"  style="-fx-background-color: #f5f7fb; -fx-text-fill: #0f172a; -fx-prompt-text-fill: #94a3b8; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 8 10;"/>
+            <Button text="Add Policy" onAction="#onAdd"
+                    style="-fx-background-color: #4f46e5; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 12px; -fx-padding: 8 18; -fx-background-radius: 6; -fx-cursor: hand;"/>
+        </HBox>
+    </VBox>
+</VBox>

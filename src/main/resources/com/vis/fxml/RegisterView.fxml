@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.paint.Color?>
+<?import java.lang.String?>
+
+<VBox alignment="CENTER" spacing="0"
+      style="-fx-background-color: #f5f7fb;"
+      xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.vis.controller.RegisterController">
+
+    <!-- Brand strip -->
+    <HBox alignment="CENTER_LEFT" spacing="10"
+          style="-fx-background-color: #4f46e5; -fx-padding: 10 32 10 32;">
+        <Label text="▶" style="-fx-text-fill: #ffffff; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+        <Label text="VIS" style="-fx-text-fill: #ffffff; -fx-font-size: 13px; -fx-font-weight: bold;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label text="Create a new account" style="-fx-text-fill: #e0e7ff; -fx-font-size: 11px;"/>
+    </HBox>
+
+    <VBox alignment="CENTER" VBox.vgrow="ALWAYS" style="-fx-background-color: #f5f7fb;">
+        <padding><Insets top="50" bottom="50" left="40" right="40"/></padding>
+
+        <VBox spacing="0" maxWidth="460"
+              style="-fx-background-color: #ffffff; -fx-background-radius: 10; -fx-border-color: #e2e8f0; -fx-border-width: 1; -fx-border-radius: 10;">
+            <effect>
+                <DropShadow radius="20" offsetY="4">
+                    <color><Color red="0.06" green="0.10" blue="0.18" opacity="0.15"/></color>
+                </DropShadow>
+            </effect>
+
+            <VBox style="-fx-background-color: #eef2ff; -fx-background-radius: 10 10 0 0; -fx-padding: 22 28 18 28;">
+                <Label text="Create an account" style="-fx-text-fill: #0f172a; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+                <Label text="Register to use the Vehicle Identification System" style="-fx-text-fill: #475569; -fx-font-size: 13px;"/>
+            </VBox>
+
+            <Separator style="-fx-background-color: #e2e8f0;"/>
+
+            <VBox spacing="12" style="-fx-padding: 22 28 26 28;">
+                <Label text="USER ID" style="-fx-text-fill: #475569; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+                <TextField fx:id="userIdField" promptText="Choose a unique user ID"
+                           style="-fx-background-color: #f5f7fb; -fx-text-fill: #0f172a; -fx-prompt-text-fill: #94a3b8; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 10 12; -fx-font-size: 13px;"/>
+
+                <Label text="FULL NAME" style="-fx-text-fill: #475569; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+                <TextField fx:id="fullNameField" promptText="Your full name"
+                           style="-fx-background-color: #f5f7fb; -fx-text-fill: #0f172a; -fx-prompt-text-fill: #94a3b8; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 10 12; -fx-font-size: 13px;"/>
+
+                <Label text="ROLE" style="-fx-text-fill: #475569; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+                <ComboBox fx:id="roleBox" value="CUSTOMER" maxWidth="Infinity"
+                          style="-fx-background-color: #f5f7fb; -fx-text-fill: #0f172a; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6;">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="CUSTOMER"/>
+                            <String fx:value="WORKSHOP"/>
+                            <String fx:value="POLICE"/>
+                            <String fx:value="INSURANCE"/>
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+
+                <Label text="PASSWORD" style="-fx-text-fill: #475569; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+                <PasswordField fx:id="passwordField" promptText="Choose a password"
+                               style="-fx-background-color: #f5f7fb; -fx-text-fill: #0f172a; -fx-prompt-text-fill: #94a3b8; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 10 12; -fx-font-size: 13px;"/>
+
+                <Label text="CONFIRM PASSWORD" style="-fx-text-fill: #475569; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+                <PasswordField fx:id="confirmField" promptText="Re-enter password" onAction="#onRegister"
+                               style="-fx-background-color: #f5f7fb; -fx-text-fill: #0f172a; -fx-prompt-text-fill: #94a3b8; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 10 12; -fx-font-size: 13px;"/>
+
+                <HBox spacing="12" alignment="CENTER_LEFT" style="-fx-padding: 4 0 0 0;">
+                    <Button fx:id="registerBtn" text="Create Account" onAction="#onRegister"
+                            style="-fx-background-color: #4f46e5; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 13px; -fx-padding: 10 24; -fx-background-radius: 6; -fx-cursor: hand;">
+                        <effect>
+                            <DropShadow radius="10" offsetY="2">
+                                <color><Color red="0.310" green="0.275" blue="0.898" opacity="0.35"/></color>
+                            </DropShadow>
+                        </effect>
+                    </Button>
+                    <Hyperlink text="← Back to login" onAction="#onBackToLogin"
+                               style="-fx-text-fill: #475569; -fx-font-size: 13px; -fx-border-color: transparent;"/>
+                </HBox>
+
+                <Label fx:id="statusLabel" wrapText="true"
+                       style="-fx-text-fill: #dc2626; -fx-font-size: 12px;"/>
+            </VBox>
+        </VBox>
+    </VBox>
+</VBox>

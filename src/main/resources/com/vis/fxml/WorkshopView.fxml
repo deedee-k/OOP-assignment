@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="16" style="-fx-background-color: #f5f7fb; -fx-padding: 20;"
+      xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.vis.controller.WorkshopController">
+
+    <!-- Charts row -->
+    <HBox spacing="16">
+        <VBox spacing="8" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: #ffffff; -fx-background-radius: 10; -fx-border-color: #e2e8f0; -fx-border-width: 1; -fx-border-radius: 10; -fx-padding: 14;">
+            <Label text="VEHICLES BY MAKE" style="-fx-text-fill: #475569; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+            <BarChart fx:id="makeChart" prefHeight="180" legendVisible="false"
+                      style="-fx-background-color: transparent; -fx-padding: 0;">
+                <xAxis><CategoryAxis/></xAxis>
+                <yAxis><NumberAxis/></yAxis>
+            </BarChart>
+        </VBox>
+        <VBox spacing="8" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: #ffffff; -fx-background-radius: 10; -fx-border-color: #e2e8f0; -fx-border-width: 1; -fx-border-radius: 10; -fx-padding: 14;">
+            <Label text="SERVICE COST TREND" style="-fx-text-fill: #475569; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+            <LineChart fx:id="costChart" prefHeight="180" legendVisible="false"
+                       style="-fx-background-color: transparent; -fx-padding: 0;">
+                <xAxis><CategoryAxis label="Service"/></xAxis>
+                <yAxis><NumberAxis label="Cost ($)"/></yAxis>
+            </LineChart>
+        </VBox>
+    </HBox>
+
+    <!-- Vehicles section -->
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Region prefWidth="3" prefHeight="22" style="-fx-background-color: #4f46e5; -fx-background-radius: 2;"/>
+        <Label text="Registered Vehicles" style="-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold;"/>
+    </HBox>
+
+    <TableView fx:id="vehicleTable" prefHeight="200"
+               style="-fx-background-color: #ffffff; -fx-border-color: #e2e8f0; -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-table-cell-border-color: #f1f5f9;">
+        <columns>
+            <TableColumn text="ID"           prefWidth="55"><cellValueFactory><PropertyValueFactory property="vehicleId"/></cellValueFactory></TableColumn>
+            <TableColumn text="Registration" prefWidth="130"><cellValueFactory><PropertyValueFactory property="registration"/></cellValueFactory></TableColumn>
+            <TableColumn text="Make"         prefWidth="100"><cellValueFactory><PropertyValueFactory property="make"/></cellValueFactory></TableColumn>
+            <TableColumn text="Model"        prefWidth="100"><cellValueFactory><PropertyValueFactory property="model"/></cellValueFactory></TableColumn>
+            <TableColumn text="Year"         prefWidth="60"><cellValueFactory><PropertyValueFactory property="year"/></cellValueFactory></TableColumn>
+            <!-- Owner name resolved by controller via ownerNameCol fx:id -->
+            <TableColumn fx:id="ownerNameCol" text="Owner" prefWidth="160"/>
+        </columns>
+    </TableView>
+
+    <VBox spacing="12" style="-fx-background-color: #ffffff; -fx-background-radius: 8; -fx-border-color: #e2e8f0; -fx-border-width: 1; -fx-border-radius: 8; -fx-padding: 16;">
+        <Label text="ADD VEHICLE" style="-fx-text-fill: #94a3b8; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <TextField fx:id="regField"   promptText="Reg #" prefWidth="120"
+                       style="-fx-background-color: #f5f7fb; -fx-text-fill: #0f172a; -fx-prompt-text-fill: #94a3b8; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 8 10;"/>
+            <TextField fx:id="makeField"  promptText="Make"  prefWidth="100"
+                       style="-fx-background-color: #f5f7fb; -fx-text-fill: #0f172a; -fx-prompt-text-fill: #94a3b8; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 8 10;"/>
+            <TextField fx:id="modelField" promptText="Model" prefWidth="100"
+                       style="-fx-background-color: #f5f7fb; -fx-text-fill: #0f172a; -fx-prompt-text-fill: #94a3b8; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 8 10;"/>
+            <TextField fx:id="yearField"  promptText="Year"  prefWidth="70"
+                       style="-fx-background-color: #f5f7fb; -fx-text-fill: #0f172a; -fx-prompt-text-fill: #94a3b8; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 8 10;"/>
+            <!-- Owner dropdown replaces the old "Owner ID" text field -->
+            <ComboBox fx:id="ownerCombo" promptText="Select Owner" prefWidth="180"
+                      style="-fx-background-color: #f5f7fb; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6;"/>
+            <Button text="Add Vehicle" onAction="#onAddVehicle"
+                    style="-fx-background-color: #4f46e5; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 12px; -fx-padding: 8 18; -fx-background-radius: 6; -fx-cursor: hand;"/>
+        </HBox>
+    </VBox>
+
+    <!-- Service Records -->
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Region prefWidth="3" prefHeight="22" style="-fx-background-color: #0ea5e9; -fx-background-radius: 2;"/>
+        <Label text="Service Records" style="-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold;"/>
+    </HBox>
+
+    <TableView fx:id="serviceTable" prefHeight="200"
+               style="-fx-background-color: #ffffff; -fx-border-color: #e2e8f0; -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-table-cell-border-color: #f1f5f9;">
+        <columns>
+            <TableColumn text="ID"          prefWidth="60"><cellValueFactory><PropertyValueFactory property="serviceId"/></cellValueFactory></TableColumn>
+            <TableColumn text="Vehicle"     prefWidth="80"><cellValueFactory><PropertyValueFactory property="vehicleId"/></cellValueFactory></TableColumn>
+            <TableColumn text="Date"        prefWidth="110"><cellValueFactory><PropertyValueFactory property="serviceDate"/></cellValueFactory></TableColumn>
+            <TableColumn text="Type"        prefWidth="120"><cellValueFactory><PropertyValueFactory property="serviceType"/></cellValueFactory></TableColumn>
+            <TableColumn text="Description" prefWidth="200"><cellValueFactory><PropertyValueFactory property="description"/></cellValueFactory></TableColumn>
+            <TableColumn text="Cost"        prefWidth="90"><cellValueFactory><PropertyValueFactory property="cost"/></cellValueFactory></TableColumn>
+        </columns>
+    </TableView>
+
+    <VBox spacing="12" style="-fx-background-color: #ffffff; -fx-background-radius: 8; -fx-border-color: #e2e8f0; -fx-border-width: 1; -fx-border-radius: 8; -fx-padding: 16;">
+        <Label text="LOG SERVICE RECORD" style="-fx-text-fill: #94a3b8; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <!-- Vehicle dropdown replaces the old "Vehicle ID" text field -->
+            <ComboBox fx:id="svcVehicleCombo" promptText="Select Vehicle" prefWidth="220"
+                      style="-fx-background-color: #f5f7fb; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6;"/>
+            <DatePicker fx:id="svcDate" prefWidth="140"
+                        style="-fx-background-color: #f5f7fb; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-border-radius: 6;"/>
+            <TextField  fx:id="svcType" promptText="Type"        prefWidth="110"
+                        style="-fx-background-color: #f5f7fb; -fx-text-fill: #0f172a; -fx-prompt-text-fill: #94a3b8; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 8 10;"/>
+            <TextField  fx:id="svcDesc" promptText="Description" prefWidth="160"
+                        style="-fx-background-color: #f5f7fb; -fx-text-fill: #0f172a; -fx-prompt-text-fill: #94a3b8; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 8 10;"/>
+            <TextField  fx:id="svcCost" promptText="Cost"        prefWidth="80"
+                        style="-fx-background-color: #f5f7fb; -fx-text-fill: #0f172a; -fx-prompt-text-fill: #94a3b8; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 8 10;"/>
+            <Button text="Add Record" onAction="#onAddService"
+                    style="-fx-background-color: #0ea5e9; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 12px; -fx-padding: 8 18; -fx-background-radius: 6; -fx-cursor: hand;"/>
+        </HBox>
+    </VBox>
+</VBox>

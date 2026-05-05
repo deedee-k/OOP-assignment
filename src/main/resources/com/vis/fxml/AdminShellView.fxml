@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+
+<TabPane fx:id="adminTabs" tabClosingPolicy="UNAVAILABLE"
+         styleClass="admin-tabs"
+         style="-fx-background-color: #f5f7fb;"
+         xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml">
+    <tabs>
+        <Tab text="Users">
+            <content>
+                <fx:include source="AdminView.fxml"/>
+            </content>
+        </Tab>
+        <Tab text="Workshop">
+            <content>
+                <fx:include source="WorkshopView.fxml"/>
+            </content>
+        </Tab>
+        <Tab text="Customers">
+            <content>
+                <fx:include source="CustomerView.fxml"/>
+            </content>
+        </Tab>
+        <Tab text="Police">
+            <content>
+                <fx:include source="PoliceView.fxml"/>
+            </content>
+        </Tab>
+        <Tab text="Insurance">
+            <content>
+                <fx:include source="InsuranceView.fxml"/>
+            </content>
+        </Tab>
+    </tabs>
+</TabPane>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.paint.Color?>
+
+<VBox alignment="CENTER" spacing="0"
+      style="-fx-background-color: #f5f7fb;"
+      xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.vis.controller.LoginController">
+
+    <!-- Brand strip at top -->
+    <HBox alignment="CENTER_LEFT" spacing="10"
+          style="-fx-background-color: #4f46e5; -fx-padding: 10 32 10 32;">
+        <Label text="▶" style="-fx-text-fill: #ffffff; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+        <Label text="VIS" style="-fx-text-fill: #ffffff; -fx-font-size: 13px; -fx-font-weight: bold; -fx-letter-spacing: 3;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label text="Vehicle Identification System" style="-fx-text-fill: #e0e7ff; -fx-font-size: 11px;"/>
+    </HBox>
+
+    <!-- Centre card -->
+    <VBox alignment="CENTER" VBox.vgrow="ALWAYS" style="-fx-background-color: #f5f7fb;">
+        <padding><Insets top="60" bottom="60" left="40" right="40"/></padding>
+
+        <VBox spacing="0" maxWidth="440"
+              style="-fx-background-color: #ffffff; -fx-background-radius: 10; -fx-border-color: #e2e8f0; -fx-border-width: 1; -fx-border-radius: 10;">
+            <effect>
+                <DropShadow radius="20" offsetY="4">
+                    <color><Color red="0.06" green="0.10" blue="0.18" opacity="0.15"/></color>
+                </DropShadow>
+            </effect>
+
+            <!-- Card header -->
+            <VBox style="-fx-background-color: #eef2ff; -fx-background-radius: 10 10 0 0; -fx-padding: 24 28 20 28;">
+                <Label text="Sign in" style="-fx-text-fill: #0f172a; -fx-font-size: 22px; -fx-font-weight: bold;"/>
+                <Label text="Access the Vehicle Identification System" style="-fx-text-fill: #475569; -fx-font-size: 13px;"/>
+            </VBox>
+
+            <Separator style="-fx-background-color: #e2e8f0;"/>
+
+            <!-- Form body -->
+            <VBox spacing="14" style="-fx-padding: 24 28 28 28;">
+                <Label text="USER ID" style="-fx-text-fill: #475569; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+                <TextField fx:id="userIdField" promptText="Enter your user ID"
+                           style="-fx-background-color: #f5f7fb; -fx-text-fill: #0f172a; -fx-prompt-text-fill: #94a3b8; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 10 12; -fx-font-size: 13px;"/>
+
+                <Label text="PASSWORD" style="-fx-text-fill: #475569; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+                <PasswordField fx:id="passwordField" promptText="Enter your password" onAction="#onLogin"
+                               style="-fx-background-color: #f5f7fb; -fx-text-fill: #0f172a; -fx-prompt-text-fill: #94a3b8; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 10 12; -fx-font-size: 13px;"/>
+
+                <HBox spacing="12" alignment="CENTER_LEFT" style="-fx-padding: 4 0 0 0;">
+                    <Button fx:id="loginBtn" text="Sign In" onAction="#onLogin"
+                            style="-fx-background-color: #4f46e5; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 13px; -fx-padding: 10 28; -fx-background-radius: 6; -fx-cursor: hand;">
+                        <effect>
+                            <DropShadow radius="10" offsetY="2">
+                                <color><Color red="0.310" green="0.275" blue="0.898" opacity="0.35"/></color>
+                            </DropShadow>
+                        </effect>
+                    </Button>
+                    <Hyperlink text="Create account →" onAction="#onGoToRegister"
+                               style="-fx-text-fill: #4f46e5; -fx-font-size: 13px; -fx-border-color: transparent;"/>
+                </HBox>
+
+                <Label fx:id="statusLabel" wrapText="true"
+                       style="-fx-text-fill: #dc2626; -fx-font-size: 12px;"/>
+            </VBox>
+
+            <!-- Footer hint -->
+            <HBox style="-fx-background-color: #eef2ff; -fx-background-radius: 0 0 10 10; -fx-padding: 10 28;">
+                <Label text="Default credentials: admin / admin  ·  workshop1 / pass  ·  police1 / pass"
+                       style="-fx-text-fill: #94a3b8; -fx-font-size: 11px;"/>
+            </HBox>
+        </VBox>
+    </VBox>
+</VBox>

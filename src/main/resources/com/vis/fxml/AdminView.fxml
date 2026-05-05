@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import java.lang.String?>
+
+<VBox spacing="16"
+      style="-fx-background-color: #f5f7fb; -fx-padding: 20;"
+      xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.vis.controller.AdminController">
+
+    <!-- Section header -->
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Region prefWidth="3" prefHeight="22" style="-fx-background-color: #4f46e5; -fx-background-radius: 2;"/>
+        <Label text="System Users" style="-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold;"/>
+        <Label text="Manage access and roles" style="-fx-text-fill: #94a3b8; -fx-font-size: 12px;"/>
+    </HBox>
+
+    <!-- Charts row -->
+    <HBox spacing="16">
+        <!-- Role Distribution Pie Chart -->
+        <VBox spacing="8" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: #ffffff; -fx-background-radius: 10; -fx-border-color: #e2e8f0; -fx-border-width: 1; -fx-border-radius: 10; -fx-padding: 14;">
+            <Label text="USER ROLES" style="-fx-text-fill: #475569; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+            <PieChart fx:id="roleChart" prefHeight="200" legendVisible="true"
+                      style="-fx-background-color: transparent;"/>
+        </VBox>
+        <!-- Active/Inactive Bar Chart -->
+        <VBox spacing="8" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: #ffffff; -fx-background-radius: 10; -fx-border-color: #e2e8f0; -fx-border-width: 1; -fx-border-radius: 10; -fx-padding: 14;">
+            <Label text="ACTIVE vs INACTIVE" style="-fx-text-fill: #475569; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+            <BarChart fx:id="activeChart" prefHeight="200" legendVisible="false"
+                      style="-fx-background-color: transparent; -fx-padding: 0;">
+                <xAxis><CategoryAxis/></xAxis>
+                <yAxis><NumberAxis/></yAxis>
+            </BarChart>
+        </VBox>
+    </HBox>
+
+    <!-- Table -->
+    <TableView fx:id="table" prefHeight="280"
+               style="-fx-background-color: #ffffff; -fx-border-color: #e2e8f0; -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-table-cell-border-color: #f1f5f9;">
+        <columns>
+            <TableColumn text="User ID"   prefWidth="130"><cellValueFactory><PropertyValueFactory property="userId"/></cellValueFactory></TableColumn>
+            <TableColumn text="Full Name" prefWidth="180"><cellValueFactory><PropertyValueFactory property="fullName"/></cellValueFactory></TableColumn>
+            <TableColumn text="Role"      prefWidth="120"><cellValueFactory><PropertyValueFactory property="role"/></cellValueFactory></TableColumn>
+            <TableColumn text="Active"    prefWidth="90"><cellValueFactory><PropertyValueFactory property="active"/></cellValueFactory></TableColumn>
+        </columns>
+    </TableView>
+
+    <!-- Form panel -->
+    <VBox spacing="12"
+          style="-fx-background-color: #ffffff; -fx-background-radius: 8; -fx-border-color: #e2e8f0; -fx-border-width: 1; -fx-border-radius: 8; -fx-padding: 16;">
+
+        <Label text="ADD / MANAGE USER"
+               style="-fx-text-fill: #94a3b8; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <TextField fx:id="idField"   promptText="User ID"   prefWidth="130"
+                       style="-fx-background-color: #f5f7fb; -fx-text-fill: #0f172a; -fx-prompt-text-fill: #94a3b8; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 8 10;"/>
+            <TextField fx:id="pwdField"  promptText="Password"  prefWidth="130"
+                       style="-fx-background-color: #f5f7fb; -fx-text-fill: #0f172a; -fx-prompt-text-fill: #94a3b8; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 8 10;"/>
+            <TextField fx:id="nameField" promptText="Full Name" prefWidth="160"
+                       style="-fx-background-color: #f5f7fb; -fx-text-fill: #0f172a; -fx-prompt-text-fill: #94a3b8; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 8 10;"/>
+            <ComboBox fx:id="roleBox" value="CUSTOMER" prefWidth="130"
+                      style="-fx-background-color: #f5f7fb; -fx-text-fill: #0f172a; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6;">
+                <items>
+                    <FXCollections fx:factory="observableArrayList">
+                        <String fx:value="ADMIN"/>
+                        <String fx:value="WORKSHOP"/>
+                        <String fx:value="CUSTOMER"/>
+                        <String fx:value="POLICE"/>
+                        <String fx:value="INSURANCE"/>
+                    </FXCollections>
+                </items>
+            </ComboBox>
+        </HBox>
+
+        <HBox spacing="10">
+            <Button text="Grant Access" onAction="#onAdd"
+                    style="-fx-background-color: #4f46e5; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 12px; -fx-padding: 8 18; -fx-background-radius: 6; -fx-cursor: hand;"/>
+            <Button text="Revoke Selected" onAction="#onRevoke"
+                    style="-fx-background-color: #f5f7fb; -fx-text-fill: #dc2626; -fx-font-size: 12px; -fx-padding: 8 18; -fx-background-radius: 6; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-cursor: hand;"/>
+            <Button text="Re-enable Selected" onAction="#onEnable"
+                    style="-fx-background-color: #f5f7fb; -fx-text-fill: #0284c7; -fx-font-size: 12px; -fx-padding: 8 18; -fx-background-radius: 6; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-cursor: hand;"/>
+            <Button text="Delete Selected" onAction="#onDelete"
+                    style="-fx-background-color: #dc2626; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 12px; -fx-padding: 8 18; -fx-background-radius: 6; -fx-cursor: hand;"/>
+        </HBox>
+    </VBox>
+</VBox>

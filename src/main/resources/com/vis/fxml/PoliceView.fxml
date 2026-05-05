@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import java.lang.String?>
+
+<VBox spacing="16" style="-fx-background-color: #f5f7fb; -fx-padding: 20;"
+      xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.vis.controller.PoliceController">
+
+    <!-- Charts row -->
+    <HBox spacing="16">
+        <VBox spacing="8" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: #ffffff; -fx-background-radius: 10; -fx-border-color: #e2e8f0; -fx-border-width: 1; -fx-border-radius: 10; -fx-padding: 14;">
+            <Label text="REPORT TYPES" style="-fx-text-fill: #475569; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+            <PieChart fx:id="reportTypeChart" prefHeight="190" legendVisible="true"
+                      style="-fx-background-color: transparent;"/>
+        </VBox>
+        <VBox spacing="8" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: #ffffff; -fx-background-radius: 10; -fx-border-color: #e2e8f0; -fx-border-width: 1; -fx-border-radius: 10; -fx-padding: 14;">
+            <Label text="VIOLATION STATUS" style="-fx-text-fill: #475569; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+            <BarChart fx:id="violationStatusChart" prefHeight="190" legendVisible="false"
+                      style="-fx-background-color: transparent; -fx-padding: 0;">
+                <xAxis><CategoryAxis/></xAxis>
+                <yAxis><NumberAxis/></yAxis>
+            </BarChart>
+        </VBox>
+    </HBox>
+
+    <!-- Police Reports -->
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Region prefWidth="3" prefHeight="22" style="-fx-background-color: #0ea5e9; -fx-background-radius: 2;"/>
+        <Label text="Police Reports" style="-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold;"/>
+    </HBox>
+
+    <TableView fx:id="reportTable" prefHeight="180"
+               style="-fx-background-color: #ffffff; -fx-border-color: #e2e8f0; -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-table-cell-border-color: #f1f5f9;">
+        <columns>
+            <TableColumn text="ID"          prefWidth="60"><cellValueFactory><PropertyValueFactory property="reportId"/></cellValueFactory></TableColumn>
+            <TableColumn text="Vehicle"     prefWidth="80"><cellValueFactory><PropertyValueFactory property="vehicleId"/></cellValueFactory></TableColumn>
+            <TableColumn text="Date"        prefWidth="110"><cellValueFactory><PropertyValueFactory property="reportDate"/></cellValueFactory></TableColumn>
+            <TableColumn text="Type"        prefWidth="100"><cellValueFactory><PropertyValueFactory property="reportType"/></cellValueFactory></TableColumn>
+            <TableColumn text="Description" prefWidth="220"><cellValueFactory><PropertyValueFactory property="description"/></cellValueFactory></TableColumn>
+            <TableColumn text="Officer"     prefWidth="140"><cellValueFactory><PropertyValueFactory property="officerName"/></cellValueFactory></TableColumn>
+        </columns>
+    </TableView>
+
+    <VBox spacing="12" style="-fx-background-color: #ffffff; -fx-background-radius: 8; -fx-border-color: #e2e8f0; -fx-border-width: 1; -fx-border-radius: 8; -fx-padding: 16;">
+        <Label text="FILE REPORT" style="-fx-text-fill: #94a3b8; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <TextField  fx:id="rVid"     promptText="Vehicle ID"  prefWidth="100" style="-fx-background-color: #f5f7fb; -fx-text-fill: #0f172a; -fx-prompt-text-fill: #94a3b8; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 8 10;"/>
+            <DatePicker fx:id="rDate" prefWidth="140" style="-fx-background-color: #f5f7fb; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-border-radius: 6;"/>
+            <ComboBox fx:id="rType" prefWidth="110" style="-fx-background-color: #f5f7fb; -fx-text-fill: #0f172a; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-border-radius: 6;">
+                <items>
+                    <FXCollections fx:factory="observableArrayList">
+                        <String fx:value="Accident"/>
+                        <String fx:value="Theft"/>
+                        <String fx:value="Other"/>
+                    </FXCollections>
+                </items>
+            </ComboBox>
+            <TextField fx:id="rDesc"    promptText="Description" prefWidth="180" style="-fx-background-color: #f5f7fb; -fx-text-fill: #0f172a; -fx-prompt-text-fill: #94a3b8; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 8 10;"/>
+            <TextField fx:id="rOfficer" promptText="Officer name" prefWidth="140" style="-fx-background-color: #f5f7fb; -fx-text-fill: #0f172a; -fx-prompt-text-fill: #94a3b8; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 8 10;"/>
+            <Button text="File Report" onAction="#onAddReport"
+                    style="-fx-background-color: #0ea5e9; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 12px; -fx-padding: 8 18; -fx-background-radius: 6; -fx-cursor: hand;"/>
+        </HBox>
+    </VBox>
+
+    <!-- Violations -->
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Region prefWidth="3" prefHeight="22" style="-fx-background-color: #dc2626; -fx-background-radius: 2;"/>
+        <Label text="Violations" style="-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold;"/>
+    </HBox>
+
+    <TableView fx:id="violationTable" prefHeight="180"
+               style="-fx-background-color: #ffffff; -fx-border-color: #e2e8f0; -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-table-cell-border-color: #f1f5f9;">
+        <columns>
+            <TableColumn text="ID"      prefWidth="60"><cellValueFactory><PropertyValueFactory property="violationId"/></cellValueFactory></TableColumn>
+            <TableColumn text="Vehicle" prefWidth="80"><cellValueFactory><PropertyValueFactory property="vehicleId"/></cellValueFactory></TableColumn>
+            <TableColumn text="Date"    prefWidth="110"><cellValueFactory><PropertyValueFactory property="violationDate"/></cellValueFactory></TableColumn>
+            <TableColumn text="Type"    prefWidth="140"><cellValueFactory><PropertyValueFactory property="violationType"/></cellValueFactory></TableColumn>
+            <TableColumn text="Fine"    prefWidth="90"><cellValueFactory><PropertyValueFactory property="fineAmount"/></cellValueFactory></TableColumn>
+            <TableColumn text="Status"  prefWidth="90"><cellValueFactory><PropertyValueFactory property="status"/></cellValueFactory></TableColumn>
+        </columns>
+    </TableView>
+
+    <VBox spacing="12" style="-fx-background-color: #ffffff; -fx-background-radius: 8; -fx-border-color: #e2e8f0; -fx-border-width: 1; -fx-border-radius: 8; -fx-padding: 16;">
+        <Label text="RECORD VIOLATION" style="-fx-text-fill: #94a3b8; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <TextField  fx:id="vVid"  promptText="Vehicle ID"     prefWidth="100" style="-fx-background-color: #f5f7fb; -fx-text-fill: #0f172a; -fx-prompt-text-fill: #94a3b8; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 8 10;"/>
+            <DatePicker fx:id="vDate" prefWidth="140" style="-fx-background-color: #f5f7fb; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-border-radius: 6;"/>
+            <TextField  fx:id="vType" promptText="Violation type"  prefWidth="140" style="-fx-background-color: #f5f7fb; -fx-text-fill: #0f172a; -fx-prompt-text-fill: #94a3b8; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 8 10;"/>
+            <TextField  fx:id="vFine" promptText="Fine ($)"        prefWidth="90"  style="-fx-background-color: #f5f7fb; -fx-text-fill: #0f172a; -fx-prompt-text-fill: #94a3b8; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 8 10;"/>
+            <ComboBox fx:id="vStatus" prefWidth="100" style="-fx-background-color: #f5f7fb; -fx-text-fill: #0f172a; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-border-radius: 6;">
+                <items>
+                    <FXCollections fx:factory="observableArrayList">
+                        <String fx:value="Unpaid"/>
+                        <String fx:value="Paid"/>
+                    </FXCollections>
+                </items>
+            </ComboBox>
+            <Button text="Record" onAction="#onAddViolation"
+                    style="-fx-background-color: #dc2626; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 12px; -fx-padding: 8 18; -fx-background-radius: 6; -fx-cursor: hand;"/>
+            <Button text="Mark Paid" onAction="#onMarkPaid"
+                    style="-fx-background-color: #f5f7fb; -fx-text-fill: #059669; -fx-font-size: 12px; -fx-padding: 8 18; -fx-background-radius: 6; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-cursor: hand;"/>
+        </HBox>
+    </VBox>
+</VBox>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.SeparatorMenuItem?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            style="-fx-background-color: #f5f7fb;"
+            fx:controller="com.vis.controller.MainController">
+    <top>
+        <VBox style="-fx-background-color: #f5f7fb;">
+            <MenuBar style="-fx-background-color: #ffffff; -fx-border-color: transparent transparent #e2e8f0 transparent; -fx-border-width: 0 0 1 0;">
+                <Menu text="File"><MenuItem text="Logout" onAction="#onLogout"/><SeparatorMenuItem/><MenuItem text="Exit" onAction="#onExit"/></Menu>
+                <Menu text="Help"><MenuItem text="About" onAction="#onAbout"/></Menu>
+            </MenuBar>
+            <HBox alignment="CENTER_LEFT" spacing="14"
+                  style="-fx-background-color: #ffffff; -fx-border-color: transparent transparent #e2e8f0 transparent; -fx-border-width: 0 0 1 0; -fx-padding: 12 20 12 20;">
+                <Region prefWidth="4" prefHeight="28" style="-fx-background-color: #4f46e5; -fx-background-radius: 2;"/>
+                <Label fx:id="titleLabel" style="-fx-text-fill: #0f172a; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <ProgressIndicator fx:id="progressIndicator" prefHeight="20" prefWidth="20" progress="-1" style="-fx-accent: #4f46e5;"/>
+                <ProgressBar fx:id="progressBar" prefWidth="140" progress="-1" style="-fx-accent: #4f46e5; -fx-background-color: #e2e8f0; -fx-background-radius: 4;"/>
+                <Label fx:id="userLabel" style="-fx-text-fill: #64748b; -fx-font-size: 12px; -fx-background-color: #f1f5f9; -fx-background-radius: 20; -fx-padding: 4 12;"/>
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <ScrollPane fx:id="contentScroll" fitToWidth="true" style="-fx-background: #f5f7fb; -fx-background-color: #f5f7fb;">
+            <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+        </ScrollPane>
+    </center>
+</BorderPane>
