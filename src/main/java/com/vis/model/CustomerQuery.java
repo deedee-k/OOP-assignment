@@ -11,7 +11,7 @@ public class CustomerQuery {
     private final StringProperty queryText    = new SimpleStringProperty();
     private final StringProperty responseText = new SimpleStringProperty();
 
-    // Resolved display values (populated by DAO via JOIN)
+
     private final StringProperty customerName = new SimpleStringProperty("");
     private final StringProperty vehicleReg   = new SimpleStringProperty("");
 
